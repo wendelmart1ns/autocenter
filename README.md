@@ -296,13 +296,3 @@ scripts/gerar_seed.py     gerador da carga inicial
 | `NOT_FOUND` na Vercel | O `index.py` não está na raiz do projeto ou o *Root Directory* está errado |
 | `Internal Server Error` | Veja **Logs > Runtime** na Vercel e leia a última linha do erro |
 | Mudei uma variável e nada mudou | Variáveis só valem em um deploy novo: faça **Redeploy** |
-
----
-
-## 10. Limitações e melhorias futuras
-
-- O logout apaga o cookie, mas um token copiado vale até expirar (solução: lista de revogação).
-- CPF duplicado não é detectado, porque a cifra gera textos diferentes para o mesmo CPF (solução: hash auxiliar HMAC).
-- Dois agendamentos simultâneos no mesmo horário dependem de uma conferência em código; um índice único no banco tornaria a regra à prova de concorrência.
-- `data_hora` é `TIMESTAMP` sem fuso (o sistema considera o horário de Brasília).
-- Melhorias sugeridas: limite de tentativas de login, proteção CSRF, redefinição de senha, trilha de auditoria, histórico de revisões por veículo e testes automatizados.
