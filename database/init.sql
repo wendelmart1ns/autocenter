@@ -1,10 +1,3 @@
--- AutoCenter Express | Projeto Técnico SENAI-SP
--- Único script de banco necessário: cria as tabelas (DDL) e carrega os dados de exemplo (DML).
--- Supabase: cole tudo no SQL Editor e clique em RUN.
--- PostgreSQL local: psql -h localhost -U postgres -d autocenter -f database/init.sql
--- ATENÇÃO: recria as tabelas (apaga dados existentes).
-DROP TABLE IF EXISTS agendamentos, veiculos, clientes, usuarios CASCADE;
-
 CREATE TABLE usuarios (
     id          SERIAL PRIMARY KEY,
     nome        VARCHAR(120) NOT NULL,
@@ -31,6 +24,7 @@ CREATE TABLE veiculos (
     ano         INT NOT NULL
 );
 
+-- Tabela de agendamentos
 CREATE TABLE agendamentos (
     id          SERIAL PRIMARY KEY,
     cliente_id  INT NOT NULL REFERENCES clientes(id) ON DELETE RESTRICT,
@@ -40,7 +34,7 @@ CREATE TABLE agendamentos (
     status      VARCHAR(30) NOT NULL DEFAULT 'Agendado'
 );
 
--- Carga inicial (seed)
+-- Carga inicial
 
 INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES
   ('Administrador', 'admin@autocenter.com', '$2b$12$/.dvdTwap/lA64s/A.5FvepTBzBD0ibzC2tAeXmX08yDc8Ktiq.EO', 'admin'),
